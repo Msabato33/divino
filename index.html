@@ -14,8 +14,8 @@
   :root { --fondo: #12110d; --vino: #2b0309; --carta: #f1eadb; }
   html { scroll-behavior: smooth; }
   body { background: var(--fondo); }
-  /* la sezione è alta 500vh: quella è la "durata" dell'animazione */
-  #versata { height: 500vh; position: relative; }
+  /* la sezione è alta 720vh: 620 di scroll, di cui 336 per la versata e il resto per il finale */
+  #versata { height: 720vh; position: relative; }
   #scena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   #tela { display: block; width: 100%; height: 100%; }
   #riempi { position: absolute; inset: 0; background: var(--vino); opacity: 0; }
@@ -166,7 +166,9 @@ function disegna() {
 
 function leggi() {
   const r = sez.getBoundingClientRect();
-  mira = lim(-r.top / (r.height - tela.clientHeight));
+  // la versata tiene la sua velocità; vino pieno e scritta scorrono più piano, poi la scritta resta ferma
+  const s = lim(-r.top / (r.height - tela.clientHeight)) * 620;
+  mira = s < 336 ? s / 336 * .84 : s < 480 ? .84 + (s - 336) / 144 * .13 : .97 + (s - 480) / 140 * .03;
 }
 function misura() {
   const k = Math.min(devicePixelRatio || 1, 2);
