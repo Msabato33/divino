@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiVino, enoteca a Taurisano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- PROVA: prima di pubblicare font e foto vanno copiati nel sito -->
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+<style>
+  :root { --fondo: #12110d; --vino: #2b0309; --carta: #f1eadb; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fondo); }
+  /* la sezione è alta 500vh: quella è la "durata" dell'animazione */
+  #versata { height: 500vh; position: relative; }
+  #scena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  #tela { display: block; width: 100%; height: 100%; }
+  #riempi { position: absolute; inset: 0; background: var(--vino); opacity: 0; }
+
+  /* luce soffusa dall'alto: si accende poco dopo l'apertura */
+  #luce, #buio { position: absolute; inset: 0; pointer-events: none; }
+  #luce { mix-blend-mode: screen; animation: accendi 3.2s cubic-bezier(.33,0,.2,1) .7s both;
+    background:
+      radial-gradient(ellipse 38% 62% at 54% -8%, rgb(255 226 178 / .34), rgb(255 214 160 / .12) 48%, transparent 76%),
+      radial-gradient(ellipse 75% 85% at 54% -20%, rgb(255 220 175 / .14), transparent 72%); }
+  #buio { background: #070605; opacity: 0; animation: schiarisci 2.8s cubic-bezier(.33,0,.2,1) .5s both; }
+  @keyframes accendi { from { opacity: 0; } }
+  @keyframes schiarisci { from { opacity: .82; } }
+  #lampada { position: absolute; inset: 0; pointer-events: none; }
+
+  #versata .barra { position: absolute; top: 0; left: 0; right: 0; z-index: 2; background: linear-gradient(rgb(0 0 0 / .7), transparent); padding-bottom: 28px; }
+  #finale { position: absolute; left: 0; right: 0; top: 36%; text-align: center; padding: 0 24px; opacity: 0; pointer-events: none; }
+  #finale h2 { color: var(--carta); font-size: clamp(2rem, 5vw, 4.2rem); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #luce, #buio { animation: none; }
+  }
+</style>
+</head>
+<body>
+<section id="versata">
+  <div id="scena">
+    <canvas id="tela" role="img" aria-label="Una bottiglia DiVino versa vino rosso, che sale e riempie lo schermo"></canvas>
+    <div id="lampada"><div id="luce"></div><div id="buio"></div></div>
+    <div id="riempi"></div>
+    <header class="barra"><a class="marchio" href="index.html"><img src="img/logo.webp?v=2" alt="DiVino, enoteca" width="480" height="272"></a><nav aria-label="Principale"><a href="index.html" aria-current=page>Home</a><a href="chi-siamo.html">Chi siamo</a><a href="vini.html">I nostri vini</a><a href="sfuso.html">Lo sfuso</a></nav></header>
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">DiVino, enoteca a Taurisano</h1>
+    <div id="apertura"></div>
+    <div id="finale"><h2>Il Salento in bottiglia</h2></div>
+  </div>
+</section>
+
+<section id="prodotti" style="background:#fff">
+  <div class="testata"><p class="occhiello">In enoteca</p><h2>La selezione</h2></div>
+  <div class="griglia">
+    <article><img class="" src="https://images.unsplash.com/photo-1586370434639-0fe43b2d32e6?w=600&q=70&auto=format" alt="Bottiglia di vino rosso" loading="lazy"><h3><a href="vini.html" style="color:inherit">I nostri vini</a></h3><p>Bottiglie salentine, prosecchi, amari e alcolici.</p></article>
+    <article><img class="" src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=70&auto=format" alt="Serbatoi di acciaio in cantina" loading="lazy"><h3><a href="sfuso.html" style="color:inherit">Lo sfuso</a></h3><p>Sfuso e bag in box, nella quantità che ti serve.</p></article>
+    <article><img class="" src="https://images.unsplash.com/photo-1513618827672-0d7c5ad591b1?w=600&q=70&auto=format" alt="Bottiglie su un tavolo di legno" loading="lazy"><h3>Olio e regali</h3><p>Olio, cofanetti e confezioni in legno.</p></article>
+    <article><img class="" src="https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?w=600&q=70&auto=format" alt="Filari di vigne al tramonto" loading="lazy"><h3><a href="chi-siamo.html" style="color:inherit">Chi siamo</a></h3><p>L’enoteca e chi c’è dietro al banco.</p></article>
+  </div>
+</section>
+<footer class="piede">
+  <p class="occhiello">DiVino · Taurisano</p>
+  <p class="motto">Il Salento in bottiglia</p>
+  <p class="legale">Indirizzo [DA COMPILARE] · Orari [DA COMPILARE] · WhatsApp [DA COMPILARE] · P.IVA [DA COMPILARE]</p>
+</footer>
+
+<script>
+const N = 277;   // tutti i frame veri del video
+const src = i => `frames/f-${String(i + 1).padStart(3, "0")}.webp?v=2`;
+const imgs = Array(N);
+const sez = document.getElementById("versata");
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+const riempi = document.getElementById("riempi");
+const lampada = document.getElementById("lampada");
+const apertura = document.getElementById("apertura");
+const finale = document.getElementById("finale");
+const fermo = matchMedia("(prefers-reduced-motion: reduce)");
+let mira = 0, ora = 0, vel = 0, prima = 0, centro = -999;
+
+// durata di ogni passaggio fra due frame: la registrazione ha perso dei frame,
+// quindi dove il video salta (2, 3) il passaggio prende più scroll. h = quasi fermo
+const passi = "hh1hhh121111122111221112111221112212222111211122111211122111211122111211122111211132111211122112211221111111111211121112112111111112111211122111121122111211122111211122111112111111112111211221h112111221112111221h121111111111111111221h11211122111122221h112111112111221221111211";
+const DUR = { h: .6, 1: 1, 2: 1.62, 3: 2.2 };
+const tempi = [0];
+for (const c of passi) tempi.push(tempi[tempi.length - 1] + DUR[c]);
+function frameA(q) {
+  const x = q * tempi[N - 1];
+  let a = 0, b = N - 1;
+  while (b - a > 1) { const m = (a + b) >> 1; if (tempi[m] <= x) a = m; else b = m; }
+  return a + Math.min(1, (x - tempi[a]) / (tempi[b] - tempi[a]));
+}
+
+const lim = x => Math.min(1, Math.max(0, x));
+const tra = (p, a, b) => lim((p - a) / (b - a));
+
+function carica(i) {
+  if (imgs[i]) return;
+  imgs[i] = new Image();
+  imgs[i].onload = disegna;
+  imgs[i].src = src(i);
+}
+// prima uno ogni 10 (si può scorrere subito), poi tutti gli altri
+for (let i = 0; i < N; i += 10) carica(i);
+addEventListener("load", () => { for (let i = 0; i < N; i++) carica(i); });
+
+function vicino(i) {
+  for (let d = 0; d < N; d++)
+    for (const j of [i - d, i + d])
+      if (imgs[j]?.complete && imgs[j].naturalWidth) return imgs[j];
+}
+
+// decodifica in anticipo i frame attorno a quello visibile, così il disegno non aspetta
+function prepara(i) {
+  if (Math.abs(i - centro) < 6) return;
+  centro = i;
+  for (let j = Math.max(0, i - 24); j <= Math.min(N - 1, i + 24); j++)
+    if (imgs[j]?.complete && imgs[j].naturalWidth) imgs[j].decode().catch(() => {});
+}
+
+function disegna() {
+  const p = fermo.matches ? 0 : ora;
+  const q = tra(p, 0, .84);
+  // posizione con la virgola: fra un frame e l'altro si fa una dissolvenza
+  const pos = frameA(q), i = Math.floor(pos), f = pos - i;
+  const im = vicino(i);
+  const W = tela.width, H = tela.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!im) return;
+  prepara(i);
+  const dopo = imgs[i + 1];
+  const misto = f > .01 && im === imgs[i] && dopo?.complete && dopo.naturalWidth;
+  const verticale = H > W;
+  const s = verticale ? W * 1.45 / im.naturalWidth : Math.max(W / im.naturalWidth, H / im.naturalHeight);
+  const w = im.naturalWidth * s, h = im.naturalHeight * s;
+  // all'inizio la bottiglia sta più in alto; torna al suo posto prima che arrivi il vino
+  let t = tra(q, .11, .355); t = t * t * (3 - 2 * t);
+  const alza = (verticale ? H * .2 : h * .15) * (1 - t);
+  const x = (W - w) * .5, y = H - h - alza;
+  const stendi = img => {
+    ctx.drawImage(img, x, y, w, h);
+    // sotto il frame: prolunga l'ultima riga, così il getto continua
+    if (y + h < H) ctx.drawImage(img, 0, img.naturalHeight - 2, img.naturalWidth, 2, x, y + h - 1, w, H - y - h + 1);
+  };
+  stendi(im);
+  if (misto) { ctx.globalAlpha = f; stendi(dopo); ctx.globalAlpha = 1; }
+  if (y + h < H) {
+    const b = ctx.createLinearGradient(0, y + h - h * .1, 0, Math.min(H, y + h + h * .12));
+    b.addColorStop(0, "#12110d00"); b.addColorStop(1, "#12110d");
+    ctx.fillStyle = b; ctx.fillRect(0, y + h - h * .1, W, H);
+  }
+  if (y > 0) {
+    const g = ctx.createLinearGradient(0, y, 0, y + h * .3);
+    g.addColorStop(0, "#12110d"); g.addColorStop(1, "#12110d00");
+    ctx.fillStyle = g; ctx.fillRect(0, y - 1, W, h * .3 + 1);
+  }
+  lampada.style.opacity = 1 - tra(p, .42, .72);
+  riempi.style.opacity = tra(p, .78, .94);
+  apertura.style.opacity = 1 - tra(p, .06, .22);
+  finale.style.opacity = tra(p, .88, .97);
+}
+
+function leggi() {
+  const r = sez.getBoundingClientRect();
+  mira = lim(-r.top / (r.height - tela.clientHeight));
+}
+function misura() {
+  const k = Math.min(devicePixelRatio || 1, 2);
+  tela.width = tela.clientWidth * k; tela.height = tela.clientHeight * k;
+  leggi(); disegna();
+}
+function giro(ts) {
+  // molla senza rimbalzo: parte e frena dolcemente anche con le tacche della rotella
+  const dt = Math.min(.05, (ts - prima) / 1000 || .016); prima = ts;
+  const k = 11, scarto = ora - mira;
+  if (Math.abs(scarto) > .00003 || Math.abs(vel) > .0002) {
+    const c = (vel + k * scarto) * dt, e = Math.exp(-k * dt);
+    ora = mira + (scarto + c) * e;
+    vel = (vel - k * c) * e;
+    disegna();
+  }
+  requestAnimationFrame(giro);
+}
+addEventListener("scroll", leggi, { passive: true });
+addEventListener("resize", misura);
+if (fermo.matches) sez.style.height = "100vh";
+misura(); requestAnimationFrame(giro);
+</script>
+</body>
+</html>
