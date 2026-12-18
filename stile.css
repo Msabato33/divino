@@ -5,7 +5,7 @@
 body { background:var(--bianco); color:var(--testo); font:300 1rem/1.8 var(--corpo); -webkit-font-smoothing:antialiased; }
 img { display:block; max-width:100%; }
 h1,h2,h3 { font-family:var(--titoli); font-weight:400; color:var(--scuro); line-height:1.25; text-wrap:balance; }
-.barra { background:var(--nero); display:flex; align-items:center; justify-content:space-between; gap:12px 28px; flex-wrap:wrap; padding:10px var(--lato); }
+.barra { position:sticky; top:0; z-index:50; background:rgba(13,13,13,.84); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:space-between; gap:12px 28px; flex-wrap:wrap; padding:10px var(--lato); }
 .marchio { display:block; }
 .marchio img { height:64px; width:auto; }
 .barra nav { display:flex; flex-wrap:wrap; gap:0 clamp(16px,2.6vw,38px); }
@@ -63,3 +63,31 @@ a:focus-visible { outline:1px solid var(--oro); outline-offset:3px; }
   .duetto, .griglia, .vino, .vino:nth-child(even) { grid-template-columns:1fr; }
   .vino:nth-child(even) img { order:0; }
 }
+
+.lineette { display:none; }
+@media (max-width:760px) {
+  .con-menu .barra { justify-content:space-between; gap:0; padding:8px 18px; }
+  .con-menu .marchio img { height:52px; }
+  .con-menu .lineette { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; width:48px; height:48px; padding:0; background:none; border:0; cursor:pointer; }
+  .lineette span { display:block; width:26px; height:1.5px; background:#fff; transition:transform .25s, opacity .2s; }
+  .barra.aperta .lineette span:nth-child(1) { transform:translateY(7.5px) rotate(45deg); }
+  .barra.aperta .lineette span:nth-child(2) { opacity:0; }
+  .barra.aperta .lineette span:nth-child(3) { transform:translateY(-7.5px) rotate(-45deg); }
+  .con-menu .barra nav { display:none; flex-basis:100%; flex-direction:column; flex-wrap:nowrap; padding-top:6px; }
+  .con-menu .barra.aperta nav { display:flex; }
+  .con-menu .barra nav a { justify-content:center; min-height:50px; border-top:1px solid #262626; }
+    .con-menu .barra.aperta { background:rgba(13,13,13,.96); }
+}
+@media (prefers-reduced-motion:reduce) { .lineette span { transition:none; } }
+
+/* pulsante WhatsApp flottante */
+.wa-fisso { position:fixed; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); z-index:60; width:58px; height:58px; border-radius:50%; background:#25d366; color:#fff; display:grid; place-items:center; box-shadow:0 6px 20px rgba(0,0,0,.35); transition:transform .2s, box-shadow .2s; }
+.wa-fisso:hover { transform:translateY(-2px) scale(1.05); box-shadow:0 10px 26px rgba(0,0,0,.45); }
+.wa-fisso:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.wa-fisso svg { width:30px; height:30px; fill:currentColor; }
+.piede { padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 84px)); }
+@media (prefers-reduced-motion:reduce) { .wa-fisso { transition:none; } }
+
+.barra nav a { text-shadow:0 1px 8px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); }
+.barra .marchio img { filter:drop-shadow(0 1px 6px rgba(0,0,0,.7)); }
+.con-menu .barra.aperta { background:rgba(13,13,13,.96); }
