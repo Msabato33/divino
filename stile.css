@@ -73,7 +73,7 @@ a:focus-visible { outline:1px solid var(--oro); outline-offset:3px; }
   .barra.aperta .lineette span:nth-child(1) { transform:translateY(7.5px) rotate(45deg); }
   .barra.aperta .lineette span:nth-child(2) { opacity:0; }
   .barra.aperta .lineette span:nth-child(3) { transform:translateY(-7.5px) rotate(-45deg); }
-  .con-menu .barra nav { display:none; flex-basis:100%; flex-direction:column; flex-wrap:nowrap; padding-top:6px; }
+  .con-menu .barra nav { display:none; pointer-events:auto; flex-basis:100%; flex-direction:column; flex-wrap:nowrap; padding-top:6px; }
   .con-menu .barra.aperta nav { display:flex; }
   .con-menu .barra nav a { justify-content:center; min-height:50px; border-top:1px solid #262626; }
     .con-menu .barra.aperta { background:rgba(13,13,13,.96); }
@@ -91,3 +91,40 @@ a:focus-visible { outline:1px solid var(--oro); outline-offset:3px; }
 .barra nav a { text-shadow:0 1px 8px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); }
 .barra .marchio img { filter:drop-shadow(0 1px 6px rgba(0,0,0,.7)); }
 .con-menu .barra.aperta { background:rgba(13,13,13,.96); }
+
+/* barra: due sezioni a sinistra, marchio al centro, due a destra */
+.barra { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:0 clamp(40px,8vw,140px); padding:6px var(--lato); }
+.barra .marchio { grid-column:2; grid-row:1; z-index:1; }
+.barra .marchio img { height:clamp(72px,7vw,92px); }
+.barra nav { grid-column:1 / -1; grid-row:1; display:grid; grid-template-columns:1fr auto 1fr; column-gap:clamp(40px,8vw,140px); pointer-events:none; }
+.barra nav a { pointer-events:auto; }
+.barra nav .sx, .barra nav .dx { display:flex; gap:clamp(30px,4.4vw,68px); }
+.barra nav .sx { grid-column:1; justify-content:flex-end; }
+.barra nav .dx { grid-column:3; justify-content:flex-start; }
+.barra nav a { min-height:44px; }
+@media (max-width:760px) {
+  .barra { gap:0 10px; padding:6px 12px; }
+  .barra nav .sx, .barra nav .dx { gap:16px; }
+  .barra nav a { letter-spacing:.14em; font-size:.6rem; }
+  .barra .marchio img { height:64px; }
+  .con-menu .barra { display:flex; flex-wrap:wrap; justify-content:center; padding:6px 18px; }
+  .con-menu .marchio img { height:58px; }
+  .con-menu .lineette { position:absolute; right:10px; top:10px; }
+  .con-menu .barra nav { display:none; pointer-events:auto; flex-basis:100%; flex-direction:column; width:100%; padding-top:6px; }
+  .con-menu .barra.aperta nav { display:flex; }
+  .con-menu .barra nav .sx, .con-menu .barra nav .dx { display:contents; }
+  .con-menu .barra nav a { justify-content:center; min-height:50px; border-top:1px solid #262626; font-size:.68rem; letter-spacing:.24em; }
+}
+
+/* scritte della barra: più grandi e leggibili */
+.barra { background:rgba(10,10,10,.9); }
+.barra nav a { font-size:clamp(.82rem,1.05vw,.98rem); letter-spacing:.2em; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.9); }
+.barra nav a[aria-current], .barra nav a:hover { color:#e3cd9a; }
+@media (max-width:760px) {
+  .barra nav a { font-size:.74rem; letter-spacing:.1em; }
+  .con-menu .barra nav a { font-size:.9rem; letter-spacing:.2em; }
+}
+
+/* scritte della barra un po' più larghe */
+.barra nav a { letter-spacing:.3em; }
+@media (max-width:760px) { .barra nav a { letter-spacing:.16em; } .con-menu .barra nav a { letter-spacing:.28em; } }

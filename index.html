@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DiVino, enoteca a Taurisano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- PROVA: prima di pubblicare font e foto vanno copiati nel sito -->
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stile.css?v=15">
+<link rel="stylesheet" href="stile.css?v=29">
 <script>document.documentElement.classList.add('in-apertura')</script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="img/icona-96.png">
@@ -39,6 +39,10 @@
   .barra { position: fixed; left: 0; right: 0; transition: opacity .5s ease, transform .5s ease, visibility 0s; }
   html.in-apertura .barra { opacity: 0; transform: translateY(-100%); visibility: hidden; pointer-events: none; transition: opacity .4s ease, transform .4s ease, visibility 0s .4s; }
   @media (prefers-reduced-motion: reduce) { .barra, html.in-apertura .barra { transition: none; } }
+  .logo-apertura { position: fixed; top: clamp(12px, 2.4vw, 26px); left: clamp(16px, 3vw, 40px); z-index: 55; display: block; transition: opacity .5s ease, visibility 0s .5s; opacity: 0; visibility: hidden; }
+  .logo-apertura img { display: block; width: auto; height: clamp(64px, 8vw, 104px); filter: drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
+  html.in-apertura .logo-apertura { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+  @media (prefers-reduced-motion: reduce) { .logo-apertura, html.in-apertura .logo-apertura { transition: none; } }
   #finale { background: var(--vino); display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.4vw, 16px); text-align: center; padding: clamp(28px, 3.6vw, 46px) 24px; }
   #finale h2 { color: var(--carta); font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
   .logone { position: relative; width: min(340px, 74%); }
@@ -53,11 +57,11 @@
   #finale.via .scritta { transition: clip-path 1.5s cubic-bezier(.45,0,.25,1) 1.15s; }
   #finale.via h2 { transition: opacity .9s 2.5s, transform .9s 2.5s; }
   /* spedizioni */
-  #spedizioni { background: var(--nero); color: var(--carta); padding: clamp(52px, 7vw, 100px) var(--lato); }
-  .sped-testa { text-align: center; display: grid; justify-items: center; gap: 0; margin-bottom: clamp(36px, 5vw, 64px); }
-  .sped-testa h2 { font: 400 clamp(2.6rem, 7vw, 5.2rem)/1 var(--titoli); letter-spacing: .2em; text-transform: uppercase; color: var(--carta); padding-left: .2em; }
-  .sped-testa .filo { width: 56px; height: 1px; background: var(--oro); margin: clamp(22px, 3vw, 34px) 0 clamp(16px, 2.2vw, 24px); }
-  .sped-testa .sped-sotto { font: italic 400 clamp(1.15rem, 2.1vw, 1.7rem)/1.4 var(--titoli); color: #cdb987; }
+  #spedizioni { background: var(--nero); color: var(--carta); padding: 0 var(--lato) clamp(24px, 4vw, 48px); }
+  .sped-testa { text-align: center; display: grid; justify-items: center; gap: 0; margin-bottom: clamp(14px, 2.6vh, 30px); }
+  .sped-testa h2 { font: 400 clamp(1.9rem, 4.6vw, 3.6rem)/1 var(--titoli); letter-spacing: .2em; text-transform: uppercase; color: var(--carta); padding-left: .2em; }
+  .sped-testa .filo { width: 56px; height: 1px; background: var(--oro); margin: clamp(10px, 2vh, 20px) 0 clamp(8px, 1.6vh, 14px); }
+  .sped-testa .sped-sotto { font: italic 400 clamp(.98rem, 1.6vw, 1.3rem)/1.4 var(--titoli); color: #cdb987; }
   .sped-corpo { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
   .sped-sx { display: grid; gap: 18px; justify-items: start; text-align: left; }
   .sped-sx h3 { font: 400 clamp(1.5rem, 2.6vw, 2.2rem)/1.3 var(--titoli); color: var(--carta); }
@@ -66,114 +70,83 @@
   .sped-sx .piccolo { font-size: .85rem; color: #b9b3a4; }
   .sped-sx .bottone { margin-top: 6px; background: none; border: 1px solid var(--oro); color: var(--oro); }
   .sped-sx .bottone:hover { background: var(--oro); color: var(--nero); }
-  .sped-palco { border: 1px solid rgba(181,159,112,.75); padding: clamp(8px, 1.2vw, 12px); }
-  .sped-interna { border: 1px solid rgba(181,159,112,.32); background: #0d0d0d; padding: 0 0 8px; }
-  .sped-scena { display: grid; height: clamp(280px, 32vw, 360px); overflow: hidden; }
-  .sped-pezzo { grid-area: 1 / 1; margin: 0; min-height: 0; opacity: 0; transform: scale(.94); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
-  .sped-pezzo.attivo { opacity: 1; transform: none; }
-  .sped-pezzo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .sped-pezzo:nth-child(-n+2) img { object-fit: contain; }
-  .sped-tabs { display: flex; justify-content: center; flex-wrap: wrap; border-top: 1px solid rgba(181,159,112,.25); margin-top: 8px; }
-  .sped-tab { background: none; border: 0; cursor: pointer; color: #9d978a; font: 700 .64rem/1 var(--corpo); letter-spacing: .24em; text-transform: uppercase; min-height: 44px; padding: 0 clamp(10px, 1.6vw, 20px); position: relative; transition: color .3s; }
-  .sped-tab::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 8px; height: 1px; background: var(--oro); transform: scaleX(0); transition: transform .4s; }
-  .sped-tab:hover { color: var(--carta); }
-  .sped-tab[aria-pressed="true"] { color: var(--oro); } .sped-tab[aria-pressed="true"]::after { transform: scaleX(1); }
-  .sped-tab:focus-visible { outline: 2px solid var(--oro); outline-offset: -4px; }
-  #spedizioni { position: relative; overflow: hidden; isolation: isolate; }
-  #spedizioni::before { content: ""; position: absolute; z-index: -1; top: -12%; left: 50%; width: min(900px, 120%); height: 85%; transform: translateX(-50%); pointer-events: none;
-    background: radial-gradient(ellipse at 50% 0%, rgba(232,200,128,.42) 0%, rgba(205,175,115,.20) 30%, rgba(120,20,40,.18) 52%, transparent 76%); filter: blur(10px); }
-  .sped-js::before { opacity: 0; } .sped-js.visibile::before { opacity: 1; transition: opacity 2.4s ease .1s; animation: respiro 7s ease-in-out 2.5s infinite; }
+  .sped-lungo { height: 380vh; }
+  .sped-pin { position: sticky; top: 84px; height: calc(100vh - 84px); display: flex; flex-direction: column; justify-content: center; }
+  .sped-lungo .sped-corpo { grid-template-columns: .8fr 1.2fr; max-width: 1240px; width: 100%; margin-inline: auto; }
+  .sped-palco { display: grid; justify-items: center; gap: 14px; }
+  .sped-vetro { position: relative; height: clamp(220px, calc(100vh - 84px - 250px), 640px); aspect-ratio: 4 / 5; max-width: 100%; }
+  .sped-finestra { position: relative; width: 100%; height: 100%; overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 34%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 82%, transparent 98%);
+    mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 34%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 82%, transparent 98%); }
+  .sped-foto { position: absolute; inset: 0; margin: 0; will-change: transform, opacity; }
+  .sped-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sped-foto:nth-child(-n+2) img { object-fit: contain; }
+  .sped-nome { font: 700 .66rem/1 var(--corpo); letter-spacing: .28em; text-transform: uppercase; color: #d8cfb6; min-height: 1em; }
+  #spedizioni { position: relative; overflow: clip; isolation: isolate; }
+  .sped-luce { position: sticky; top: 0; z-index: -1; height: 88vh; margin: 0 auto -88vh; width: min(1200px, 100%); pointer-events: none;
+    background: radial-gradient(ellipse 50% 100% at 50% 0%, rgba(232,200,128,.5) 0%, rgba(205,175,115,.26) 28%, rgba(120,20,40,.16) 52%, rgba(120,20,40,.05) 74%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }
+  .sped-js .sped-luce { opacity: 0; } .sped-js.visibile .sped-luce { opacity: 1; transition: opacity 2.4s ease .1s; }
   .sped-js .sped-testa h2, .sped-js .sped-testa .filo, .sped-js .sped-testa .sped-sotto, .sped-js .sped-sx, .sped-js .sped-palco { opacity: 0; transform: translateY(34px); }
   .sped-js .sped-testa .filo { transform: translateY(34px) scaleX(.2); }
   .sped-js.visibile .sped-testa h2, .sped-js.visibile .sped-testa .filo, .sped-js.visibile .sped-testa .sped-sotto, .sped-js.visibile .sped-sx, .sped-js.visibile .sped-palco { opacity: 1; transform: none; transition: opacity 1.3s cubic-bezier(.22,.7,.2,1), transform 1.5s cubic-bezier(.22,.7,.2,1); }
   @keyframes respiro { 50% { opacity: .8; } }
   @keyframes fluttua { 50% { transform: translateY(-5px); } }
-  @media (max-width: 800px) { .sped-corpo { grid-template-columns: 1fr; } .sped-sx { justify-items: center; text-align: center; } }
+  @media (max-width: 800px) { .sped-lungo { height: 340vh; } .sped-lungo .sped-corpo { grid-template-columns: 1fr; gap: 12px; } .sped-sx { justify-items: center; text-align: center; gap: 10px; } .sped-sx .piccolo { display: none; } .sped-vetro { height: clamp(150px, calc(100vh - 84px - 430px), 330px); } }
   @media (prefers-reduced-motion: reduce) { .sped-pezzo, .sped-pezzo.attivo { transition: none; transform: none; } .sped-js .sped-testa h2, .sped-js .sped-testa .filo, .sped-js .sped-testa .sped-sotto, .sped-js .sped-sx, .sped-js .sped-palco { opacity: 1; transform: none; transition: none; } .sped-js::before { animation: none !important; opacity: 1; } }
+  /* interni dell'enoteca */
+  #interni { background: var(--nero); padding: clamp(48px, 7vw, 110px) 0; display: grid; gap: clamp(40px, 6vw, 90px); overflow: clip; }
+  .int-foto { margin: 0; width: min(80vw, 1480px); justify-self: start; }
+  .int-destra { justify-self: end; }
+  .int-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: 0 40px 80px -36px rgba(0,0,0,.95); }
+  .int-js .int-foto { opacity: 0; transform: translateX(-64px); }
+  .int-js .int-destra { transform: translateX(64px); }
+  .int-js .int-foto.dentro { opacity: 1; transform: none; transition: opacity 1.4s cubic-bezier(.22,.7,.2,1), transform 1.6s cubic-bezier(.22,.7,.2,1); }
+  @media (max-width: 800px) { .int-foto { width: 94vw; } }
+  @media (prefers-reduced-motion: reduce) { .int-js .int-foto { opacity: 1 !important; transform: none !important; transition: none !important; } }
   /* parlano di noi */
-  #recensioni { background: var(--grigio); padding: clamp(56px, 8vw, 110px) var(--lato); }
-  .rec-griglia { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 4fr 7fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
-  .rec-voto h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin: 8px 0 28px; }
-  .rec-numero { font: 400 clamp(3.6rem, 6vw, 5rem)/1 var(--titoli); color: var(--scuro); }
   .stelle { display: inline-flex; gap: 4px; color: var(--oro-testo); }
   .stelle svg { width: 20px; height: 20px; fill: currentColor; }
-  .rec-voto .stelle { margin: 12px 0 6px; }
-  .rec-voto .stelle svg { width: 24px; height: 24px; }
-  .rec-voto .bottone { padding: 12px 24px; line-height: 1.6; text-align: center; }
-  .rec-voto p.piccolo { font-size: .9rem; margin-bottom: 28px; }
-  .rec-lista { list-style: none; padding: 0; display: grid; }
-  .rec-lista li { grid-area: 1 / 1; background: #fff; padding: clamp(26px, 3.5vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 18px; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
-  .rec-lista li.attiva { opacity: 1; visibility: visible; transition: opacity .9s ease; }
-  .rec-lista blockquote { font: 400 clamp(1.15rem, 1.8vw, 1.5rem)/1.6 var(--titoli); color: var(--scuro); }
-  .rec-lista blockquote::before { content: "\201C"; display: block; font-size: 3.4rem; line-height: .6; color: var(--oro); margin-bottom: 10px; }
-  .rec-lista footer { font-size: .9rem; color: var(--testo); }
-  .rec-lista cite { font-style: normal; font-weight: 700; color: var(--scuro); letter-spacing: .02em; }
-  .rec-punti { display: flex; justify-content: center; margin-top: 8px; }
-  .rec-punti button { flex: 1 1 0; min-width: 0; max-width: 44px; height: 44px; border: 0; background: none; cursor: pointer; position: relative; }
-  .rec-punti button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #c9c9c9; transition: background .3s, transform .3s; }
-  .rec-punti button[aria-current="true"]::after { background: var(--oro-testo); transform: scale(1.3); }
-  .rec-punti button:focus-visible { outline: 2px solid var(--oro-testo); outline-offset: -6px; }
   .piede .legale a { color: inherit; text-decoration: underline; }
-  .rec-carosello { position: relative; }
-  .rec-punti { align-items: center; }
-  .rec-barra span { display: block; height: 100%; width: 100%; background: var(--oro-testo); transform-origin: left; transform: scaleX(0); }
-  .rec-barra.corre span { animation: barra 15s linear forwards; }
-  .rec-barra.ferma span { animation-play-state: paused; }
-  @keyframes barra { to { transform: scaleX(1); } }
-  @media (prefers-reduced-motion: reduce) { .rec-lista li, .rec-lista li.attiva { transition: none; } }
-  /* varianti scure D, E, F (stesso spirito di B) */
-  #recensioni:is([data-v="d"]) { color: var(--carta); }
-  #recensioni:is([data-v="d"]) .rec-voto h2, #recensioni:is([data-v="d"]) .rec-numero, #recensioni:is([data-v="d"]) .rec-lista blockquote { color: var(--carta); }
-  #recensioni:is([data-v="d"]) .stelle { color: var(--oro); }
-  #recensioni:is([data-v="d"]) .rec-voto .piccolo, #recensioni:is([data-v="d"]) .rec-lista footer, #recensioni:is([data-v="d"]) .rec-lista cite { color: #cfc8b6; }
-  #recensioni:is([data-v="d"]) .rec-lista li { background: none; }
-  #recensioni:is([data-v="d"]) .rec-lista blockquote { font-style: italic; }
-  #recensioni:is([data-v="d"]) .rec-voto .bottone { background: none; border: 1px solid var(--oro); color: var(--oro); }
-  #recensioni:is([data-v="d"]) .rec-voto .bottone:hover { background: var(--oro); color: var(--nero); }
-  #recensioni:is([data-v="d"]) .rec-punti button::after { background: rgba(241,234,219,.28); }
-  #recensioni:is([data-v="d"]) .rec-punti button[aria-current="true"]::after { background: var(--oro); }
-  /* D: bordeaux, a sinistra, virgolette gigante */
-  #recensioni[data-v="d"] { background: var(--vino); position: relative; overflow: hidden; }
-  #recensioni[data-v="d"]::before { content: "\201C"; position: absolute; left: clamp(8px, 4vw, 60px); top: -.12em; font: 400 clamp(14rem, 30vw, 26rem)/1 var(--titoli); color: rgba(241,234,219,.07); pointer-events: none; }
-  #recensioni[data-v="d"] .rec-griglia { grid-template-columns: 1fr; max-width: 980px; gap: 28px; position: relative; }
-  #recensioni[data-v="d"] .rec-voto { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-  #recensioni[data-v="d"] .rec-voto .occhiello, #recensioni[data-v="d"] .rec-voto h2 { flex: 0 0 100%; }
-  #recensioni[data-v="d"] .rec-voto h2 { margin: 0 0 8px; }
-  #recensioni[data-v="d"] .rec-numero { font-size: 2.2rem; }
-  #recensioni[data-v="d"] .rec-voto .stelle { margin: 0; }
-  #recensioni[data-v="d"] .rec-voto .piccolo { margin: 0; }
-  #recensioni[data-v="d"] .rec-lista { border: 1px solid rgba(181,159,112,.75); padding: clamp(6px, 1vw, 12px); }
-  #recensioni[data-v="d"] .rec-lista li { padding: clamp(22px, 3.5vw, 44px) clamp(18px, 3.5vw, 48px); }
-  #recensioni[data-v="d"] .rec-carosello { padding-top: 0; }
-  #recensioni[data-v="d"] .rec-punti button::after { width: 6px; height: 6px; margin: -3px; }
-  #recensioni[data-v="d"] .rec-punti button[aria-current="true"]::after { transform: scale(1.4); }
-  #recensioni[data-v="d"] .rec-barra { display: block; height: 1px; margin: 22px 0 0; background: rgba(181,159,112,.14); }
-  #recensioni[data-v="d"] .rec-barra span { background: var(--oro); }
-  #recensioni[data-v="d"] .rec-azione { margin-top: 28px; }
-  #recensioni[data-v="d"] .rec-azione .bottone { background: none; border: 1px solid var(--oro); color: var(--oro); }
-  #recensioni[data-v="d"] .rec-azione .bottone:hover { background: var(--oro); color: var(--nero); }
-  #recensioni[data-v="d"] .rec-lista blockquote { font-size: clamp(1.5rem, 3.2vw, 2.6rem); line-height: 1.45; }
-  #recensioni[data-v="d"] .rec-lista blockquote::before { display: none; }
-  #recensioni[data-v="d"] .rec-punti { justify-content: flex-start; }
-  @media (min-width: 900px) {
-    #recensioni { padding-block: clamp(36px, 4.4vw, 62px); }
-    #recensioni[data-v="d"] .rec-griglia { gap: 16px; }
-    #recensioni[data-v="d"] .rec-voto h2 { font-size: 1.75rem; margin-bottom: 2px; }
-    #recensioni[data-v="d"] .rec-lista li { padding: 26px 40px; gap: 10px; }
-    #recensioni[data-v="d"] .rec-lista blockquote { font-size: clamp(1.2rem, 1.8vw, 1.65rem); }
-    #recensioni[data-v="d"] .rec-lista blockquote::before { font-size: 2.6rem; margin-bottom: 2px; }
-    #recensioni[data-v="d"] .rec-barra { margin-top: 12px; }
-    #recensioni[data-v="d"] .rec-azione { margin-top: 18px; }
-  }
-  @media (max-width: 760px) { .rec-griglia { grid-template-columns: 1fr; } }
+  
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     #luce, #buio { animation: none; }
   }
+
+  /* parlano di noi: carosello a schede */
+  #parlano { background: var(--carta); padding: clamp(36px, 5vw, 70px) 0; }
+  .pdn-pannello { max-width: none; margin: 0; background: #1c1a19; color: var(--carta); border-radius: 0; padding: clamp(36px, 5vw, 64px) 0 clamp(30px, 4vw, 48px); text-align: center; overflow: hidden; }
+  .pdn-pannello h2 { font: 400 clamp(2rem, 4.6vw, 3.4rem)/1.1 var(--titoli); color: var(--carta); padding: 0 20px; }
+  .pdn-pannello h2 em { font-style: normal; color: var(--oro); }
+  .pdn-voto { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 14px 20px 0; color: #cfc8b6; font-size: .95rem; }
+  .pdn-stelle { display: inline-flex; gap: 2px; color: var(--oro); } .pdn-stelle svg { width: 17px; height: 17px; fill: currentColor; }
+  .pdn-carosello { position: relative; margin-top: clamp(28px, 4vw, 48px); }
+  .pdn-pista { list-style: none; padding: 0; margin: 0; position: relative; }
+  .pdn-scheda { position: absolute; top: 0; left: 50%; width: var(--w, 520px); margin-left: calc(var(--w, 520px) / -2); background: #2a2625; border-radius: 20px; padding: clamp(22px, 2.6vw, 30px); text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; opacity: 0; visibility: hidden; transform: translateX(var(--x, 0px)) scale(.9);
+    transition: transform .8s cubic-bezier(.22,.7,.2,1), opacity .8s ease, visibility 0s .8s; }
+  .pdn-scheda.vicina, .pdn-scheda.centro { visibility: visible; transition: transform .8s cubic-bezier(.22,.7,.2,1), opacity .8s ease; }
+  .pdn-scheda.vicina { opacity: .38; }
+  .pdn-scheda.centro { opacity: 1; transform: translateX(0) scale(1); background: #332e2c; }
+  .pdn-scheda::after { content: "\201D"; position: absolute; right: 22px; bottom: 4px; font: 400 4.6rem/1 var(--titoli); color: rgba(181,159,112,.28); pointer-events: none; }
+  .pdn-scheda blockquote p { font: 400 clamp(1rem, 1.35vw, 1.12rem)/1.65 var(--corpo); color: #e9e2d0; }
+  .pdn-autore { display: flex; align-items: center; gap: 12px; padding-right: 60px; }
+  .pdn-iniz { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #4a0a16; color: var(--oro); display: grid; place-items: center; font: 400 1.15rem/1 var(--titoli); }
+  .pdn-autore strong { display: block; font-weight: 700; color: var(--carta); } .pdn-autore span:not(.pdn-iniz) { display: block; font-size: .82rem; color: #a9a291; }
+  .pdn-comandi { display: flex; justify-content: center; gap: 14px; margin-top: clamp(24px, 3vw, 36px); }
+  .pdn-freccia { width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; background: #433f3d; color: var(--carta); display: grid; place-items: center; transition: background .25s, transform .25s; }
+  .pdn-freccia svg { width: 22px; height: 22px; } .pdn-freccia:hover { background: #57524f; transform: translateY(-1px); }
+  .pdn-freccia.pdn-avanti { background: var(--oro); color: #1c1a19; } .pdn-freccia.pdn-avanti:hover { background: #cdb987; }
+  .pdn-freccia:focus-visible, .pdn-tutte:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+  .pdn-tutte { display: inline-block; margin-top: 22px; color: var(--oro); font: 700 .72rem/1 var(--corpo); letter-spacing: .2em; text-transform: uppercase; padding-bottom: 5px; border-bottom: 1px solid var(--oro); text-decoration: none; }
+  .pdn-tutte:hover { color: var(--carta); border-color: var(--carta); }
+  @media (max-width: 760px) { .pdn-scheda.vicina { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .pdn-scheda, .pdn-scheda.vicina, .pdn-scheda.centro { transition: none; } }
 </style>
 </head>
 <body>
-<header class="barra"><a class="marchio" href="index.html"><img src="img/logo.webp?v=2" alt="DiVino, enoteca" width="480" height="272"></a><button class="lineette" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="Principale"><a href="index.html" aria-current=page>Home</a><a href="chi-siamo.html">Chi siamo</a><a href="vini.html">I nostri vini</a><a href="sfuso.html">Lo sfuso</a></nav></header>
+<a class="logo-apertura" href="index.html" aria-label="DiVino, enoteca"><img src="img/logo.webp?v=2" alt="DiVino" width="480" height="272"></a>
+<header class="barra"><a class="marchio" href="index.html"><img src="img/logo.webp?v=2" alt="DiVino, enoteca" width="480" height="272"></a><button class="lineette" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="Principale"><span class="sx"><a href="index.html" aria-current=page>Home</a><a href="chi-siamo.html">Chi siamo</a></span><span class="dx"><a href="vini.html">I nostri vini</a><a href="sfuso.html">Lo sfuso</a></span></nav></header>
 <section id="versata">
   <div id="scena">
     <canvas id="tela" role="img" aria-label="Una bottiglia DiVino versa vino rosso, che sale e riempie lo schermo"></canvas>
@@ -184,6 +157,10 @@
   </div>
 </section>
 
+<section id="interni" aria-label="L'enoteca">
+  <figure class="int-foto"><img src="img/interno-scaffale.webp" alt="Scaffale di bottiglie con una botte e un grappolo d'uva all'interno dell'enoteca" width="1920" height="1080" loading="lazy"></figure>
+  <figure class="int-foto int-destra"><img src="img/interno-negozio.webp" alt="L'interno dell'enoteca, con la botte, le pareti rosse e gli scaffali di bottiglie" width="1920" height="1080" loading="lazy"></figure>
+</section>
 <section id="prodotti" style="background:#fff">
   <div class="testata"><p class="occhiello">In enoteca</p><h2>La selezione</h2></div>
   <div class="griglia">
@@ -194,6 +171,8 @@
   </div>
 </section>
 <section id="spedizioni" aria-labelledby="sped-titolo">
+  <div class="sped-luce" aria-hidden="true"></div>
+  <div class="sped-lungo"><div class="sped-pin">
   <div class="sped-testa">
     <h2 id="sped-titolo">Spedizioni</h2>
     <span class="filo" aria-hidden="true"></span>
@@ -206,59 +185,54 @@
       <p class="piccolo">Spediamo ai clienti dell'enoteca, solo a maggiorenni. Zone servite, tempi e costi: [DA COMPILARE]</p>
       <a class="bottone" id="sped-wa" href="https://wa.me/393490631184?text=Ciao%2C%20sono%20gi%C3%A0%20stato%20in%20enoteca%20e%20vorrei%20ordinare%20con%20spedizione%3A%20vino%20in%20bottiglia" target="_blank" rel="noopener">Ordina su WhatsApp</a>
     </div>
-    <div class="sped-palco"><div class="sped-interna">
-      <div class="sped-scena">
-        <figure class="sped-pezzo attivo" data-m="vino in bottiglia"><img src="img/sped-bottiglia.webp" alt="Una bottiglia di Primitivo di Manduria" loading="lazy"></figure>
-        <figure class="sped-pezzo" data-m="vino sfuso (tanica da 5 litri)"><img src="img/sped-tanica.webp" alt="Una tanica di plastica da 5 litri per il vino sfuso" loading="lazy"></figure>
-        <figure class="sped-pezzo" data-m="bag in box"><img src="img/sped-bagbox.webp" alt="Una bag in box di vino" loading="lazy"></figure>
-      </div>
-      <div class="sped-tabs" role="group" aria-label="Cosa possiamo spedire">
-        <button type="button" class="sped-tab" aria-pressed="true">Bottiglia</button>
-        <button type="button" class="sped-tab" aria-pressed="false">Tanica 5 litri</button>
-        <button type="button" class="sped-tab" aria-pressed="false">Bag in box</button>
-      </div>
-    </div></div>
+    <div class="sped-palco">
+      <div class="sped-vetro"><div class="sped-finestra">
+        <figure class="sped-foto" data-m="vino in bottiglia" data-n="Bottiglia"><img src="img/sped-bottiglia.webp" alt="Una bottiglia di Primitivo di Manduria" loading="lazy"></figure>
+        <figure class="sped-foto" data-m="vino sfuso (tanica da 5 litri)" data-n="Tanica 5 litri"><img src="img/sped-tanica.webp" alt="Una tanica di plastica da 5 litri per il vino sfuso" loading="lazy"></figure>
+        <figure class="sped-foto" data-m="bag in box" data-n="Bag in box"><img src="img/sped-bagbox.webp" alt="Una bag in box di vino" loading="lazy"></figure>
+      </div></div>
+      <p class="sped-nome" id="sped-nome" aria-hidden="true">Bottiglia</p>
+    </div>
   </div>
+  </div></div>
 </section>
-<section id="recensioni" data-v="d" aria-labelledby="rec-titolo">
-  <div class="rec-griglia">
-    <div class="rec-voto">
-      <p class="occhiello">Su Google Maps</p>
-      <h2 id="rec-titolo">Parlano di noi</h2>
-      <p class="rec-numero">4,7</p>
-      <span class="stelle" role="img" aria-label="4,7 stelle su 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span>
-      <p class="piccolo">su 40 recensioni</p>
+<section id="parlano" aria-labelledby="pdn-titolo">
+  <div class="pdn-pannello">
+    <h2 id="pdn-titolo">Parlano <em>di noi</em></h2>
+    <p class="pdn-voto"><span class="pdn-stelle" role="img" aria-label="4,7 stelle su 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span> 4,7 su Google Maps · 40 recensioni</p>
+    <div class="pdn-carosello" id="pdn-carosello" role="group" aria-roledescription="carosello" aria-label="Recensioni dei clienti">
+      <ul class="pdn-pista">
+      <li class="pdn-scheda"><blockquote><p>Spinto dalla curiosità ho provato ad entrare, e praticamente ho scoperto che i vini che vende il sig Walter sono eccellenti. Io personalmente preferisco il rosso di Manduria amabile</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">E</span><div><strong>Enzo P.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Valter sempre competente, pronto a consigliare per ogni occasione il giusto vino… vasta scelta di vino sfuso</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">A</span><div><strong>Alberto 73</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Piccola enoteca, ma grandi vini. Gli sfusi sono convenienti e molto buoni, il giovane proprietario quasi ti obbliga gentilmente alla degustazione perché molto onesto e competente</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">O</span><div><strong>Otello</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Il titolare persona distinta e competente, fornisce buoni consigli ben apprezzati circa gli accostamenti; si trovano buone etichette di vino ed eccellenti bottiglie di bollicine</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">A</span><div><strong>Alberto S.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Titolare molto serio ed esperto di vini. Prezzi adeguati. Ampia scelta di vini</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">F</span><div><strong>Ferdinando R.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Ottima accoglienza, competenza, gentilezza. Vino consigliato dal proprietario, molto buono</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">M</span><div><strong>Marta T.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Ottimo vino se vuoi bere un buon bicchiere</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">R</span><div><strong>Rocco S.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Il vino di Manduria, ma anche Negroamaro, ovviamente il Primitivo</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">I</span><div><strong>Ivan H.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Vino di qualità con un gusto intenso fruttato</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">R</span><div><strong>Rocco M.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Buona scelta di vini locali</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">S</span><div><strong>sfcytresa</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Accogliente e pregiato per il palato</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">E</span><div><strong>Elisa P.</strong><span>Recensione su Google</span></div></div></li>
+      <li class="pdn-scheda"><blockquote><p>Un Primitivo di assoluto valore</p></blockquote>
+        <div class="pdn-autore"><span class="pdn-iniz" aria-hidden="true">N</span><div><strong>Nino S.</strong><span>Recensione su Google</span></div></div></li>
+      </ul>
     </div>
-    <div class="rec-carosello" id="rec-carosello" role="group" aria-roledescription="carosello" aria-label="Recensioni dei clienti">
-    <ul class="rec-lista">
-      <li class="attiva"><blockquote><p>Spinto dalla curiosità ho provato ad entrare, e praticamente ho scoperto che i vini che vende il sig Walter sono eccellenti. Io personalmente preferisco il rosso di Manduria amabile</p></blockquote>
-        <footer><cite>Enzo P.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Valter sempre competente, pronto a consigliare per ogni occasione il giusto vino… vasta scelta di vino sfuso</p></blockquote>
-        <footer><cite>Alberto 73</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Piccola enoteca, ma grandi vini. Gli sfusi sono convenienti e molto buoni, il giovane proprietario quasi ti obbliga gentilmente alla degustazione perché molto onesto e competente</p></blockquote>
-        <footer><cite>Otello</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Il titolare persona distinta e competente, fornisce buoni consigli ben apprezzati circa gli accostamenti; si trovano buone etichette di vino ed eccellenti bottiglie di bollicine</p></blockquote>
-        <footer><cite>Alberto S.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Titolare molto serio ed esperto di vini. Prezzi adeguati. Ampia scelta di vini</p></blockquote>
-        <footer><cite>Ferdinando R.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Ottima accoglienza, competenza, gentilezza. Vino consigliato dal proprietario, molto buono</p></blockquote>
-        <footer><cite>Marta T.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Ottimo vino se vuoi bere un buon bicchiere</p></blockquote>
-        <footer><cite>Rocco S.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Il vino di Manduria, ma anche Negroamaro, ovviamente il Primitivo</p></blockquote>
-        <footer><cite>Ivan H.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Vino di qualità con un gusto intenso fruttato</p></blockquote>
-        <footer><cite>Rocco M.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Buona scelta di vini locali</p></blockquote>
-        <footer><cite>sfcytresa</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Accogliente e pregiato per il palato</p></blockquote>
-        <footer><cite>Elisa P.</cite> · Recensione su Google</footer></li>
-      <li><blockquote><p>Un Primitivo di assoluto valore</p></blockquote>
-        <footer><cite>Nino S.</cite> · Recensione su Google</footer></li>
-    </ul>
-    <div class="rec-barra" aria-hidden="true"><span></span></div>
-    <div class="rec-azione"><a class="bottone" href="https://www.google.com/maps/search/DI+VINO+ENOTECA+VINO+SFUSO+DI+MANDURIA+Taurisano" target="_blank" rel="noopener">Leggile tutte su Google</a></div>
+    <div class="pdn-comandi">
+      <button type="button" class="pdn-freccia" id="pdn-prec" aria-label="Recensione precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="pdn-freccia pdn-avanti" id="pdn-succ" aria-label="Recensione successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <a class="pdn-tutte" href="https://www.google.com/maps/search/DI+VINO+ENOTECA+VINO+SFUSO+DI+MANDURIA+Taurisano" target="_blank" rel="noopener">Leggile tutte su Google</a>
   </div>
 </section>
 <section id="finale">
@@ -413,35 +387,58 @@ if (!fermo.matches && "IntersectionObserver" in window) {
 </script>
 <script>
 (() => {
-  const box = document.getElementById('rec-carosello'); if (!box) return;
-  const voci = [...box.querySelectorAll('.rec-lista li')];
-  const barra = box.querySelector('.rec-barra');
-  let i = 0, t = null, focus = false;
-  const riavvia = () => { barra.classList.remove('corre'); void barra.offsetWidth; barra.classList.add('corre'); };
-  const vai = n => { i = (n + voci.length) % voci.length;
-    voci.forEach((x, k) => x.classList.toggle('attiva', k === i)); };
-  const parti = () => { clearInterval(t); const f = focus || document.hidden; barra.classList.toggle('ferma', f);
-    if (f) return; riavvia(); t = setInterval(() => { vai(i + 1); riavvia(); }, 15000); };
-  box.addEventListener('focusin', () => { focus = true; parti(); }); box.addEventListener('focusout', () => { focus = false; parti(); });
+  const box = document.getElementById('pdn-carosello'); if (!box) return;
+  const sch = [...box.querySelectorAll('.pdn-scheda')], n = sch.length, pista = box.querySelector('.pdn-pista');
+  let i = 0, t = null, focus = false, passo = 544;
+  const misura = () => { const w = Math.min(520, box.clientWidth * .78); box.style.setProperty('--w', w + 'px');
+    pista.style.height = Math.max(...sch.map(s => s.offsetHeight)) + 'px'; return w + 24; };
+  const disegna = () => { sch.forEach((s, k) => { let d = ((k - i) % n + n) % n; if (d > n / 2) d -= n;
+    s.style.setProperty('--x', (d * passo) + 'px'); s.classList.toggle('centro', d === 0); s.classList.toggle('vicina', Math.abs(d) === 1);
+    s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true'); s.inert = d !== 0; }); };
+  const vai = k => { i = (k + n) % n; disegna(); };
+  const parti = () => { clearInterval(t); if (focus || document.hidden) return; t = setInterval(() => vai(i + 1), 10000); };
+  document.getElementById('pdn-prec').addEventListener('click', () => { vai(i - 1); parti(); });
+  document.getElementById('pdn-succ').addEventListener('click', () => { vai(i + 1); parti(); });
+  const pan = box.parentElement; pan.addEventListener('focusin', () => { focus = true; parti(); }); pan.addEventListener('focusout', () => { focus = false; parti(); });
   document.addEventListener('visibilitychange', parti);
-  parti();
+  const rifai = () => { passo = misura(); disegna(); }; addEventListener('resize', rifai);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rifai);
+  rifai(); parti();
+})();
+</script>
+<script>
+(() => {
+  const righe = [...document.querySelectorAll('#interni .int-foto')]; if (!righe.length) return;
+  document.getElementById('interni').classList.add('int-js');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dentro'); io.unobserve(e.target); } }), { threshold: .25 });
+  righe.forEach(r => io.observe(r));
 })();
 </script>
 <script>
 (() => {
   const sez = document.getElementById('spedizioni'); if (!sez) return;
   sez.classList.add('sped-js');
-  const pezzi = [...sez.querySelectorAll('.sped-pezzo')], tabs = [...sez.querySelectorAll('.sped-tab')], wa = document.getElementById('sped-wa');
+  const foto = [...sez.querySelectorAll('.sped-foto')], nome = document.getElementById('sped-nome'), wa = document.getElementById('sped-wa'), lungo = sez.querySelector('.sped-lungo');
   const base = 'Ciao, sono già stato in enoteca e vorrei ordinare con spedizione: ';
-  let i = 0, t = null, utente = false;
-  const scegli = n => { i = n; pezzi.forEach((p, k) => p.classList.toggle('attivo', k === n)); tabs.forEach((b, k) => b.setAttribute('aria-pressed', k === n));
-    wa.href = 'https://wa.me/393490631184?text=' + encodeURIComponent(base + pezzi[n].dataset.m); };
-  const ciclo = () => { clearInterval(t); if (utente || document.hidden) return; t = setInterval(() => scegli((i + 1) % pezzi.length), 3800); };
-  tabs.forEach((b, k) => b.addEventListener('click', () => { utente = true; clearInterval(t); scegli(k); }));
-  const palco = sez.querySelector('.sped-palco'); palco.addEventListener('mouseenter', () => clearInterval(t)); palco.addEventListener('mouseleave', ciclo);
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { sez.classList.add('visibile'); ciclo(); io.disconnect(); } }, { threshold: .25 });
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)');
+  const dolce = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * x * (x * (x * 6 - 15) + 10); };
+  let corrente = -1, xs = 0, bers = 0, giro = false;
+  const bersaglio = () => { const r = lungo.getBoundingClientRect(), tratto = Math.max(1, r.height - innerHeight), n = foto.length;
+    const x = Math.min(1, Math.max(0, -r.top / tratto)) * (n - 1), i = Math.min(n - 2, Math.floor(x));
+    return x >= n - 1 ? n - 1 : i + dolce(.08, .92, x - i); };
+  const disegna = xe => { const n = foto.length;
+    foto.forEach((f, k) => { const d = xe - k;
+      if (d >= 0) { const e = Math.min(1, d); f.style.transform = 'translate3d(0,' + (e * 62).toFixed(2) + '%,0)'; f.style.opacity = Math.max(0, 1 - e * 1.15).toFixed(3); }
+      else { const e = 1 + Math.max(-1, d); f.style.transform = 'scale(' + (.965 + .035 * e).toFixed(4) + ')'; f.style.opacity = Math.min(1, e * 1.1).toFixed(3); }
+      f.style.zIndex = n - k; });
+    const k = Math.round(xe); if (k !== corrente) { corrente = k; nome.textContent = foto[k].dataset.n; wa.href = 'https://wa.me/393490631184?text=' + encodeURIComponent(base + foto[k].dataset.m); } };
+  const passo = () => { bers = bersaglio(); xs += (bers - xs) * (fermo.matches ? 1 : .085);
+    if (Math.abs(bers - xs) < .0006) { xs = bers; giro = false; } else requestAnimationFrame(passo);
+    disegna(xs); };
+  const chiedi = () => { if (!giro) { giro = true; requestAnimationFrame(passo); } };
+  addEventListener('scroll', chiedi, { passive: true }); addEventListener('resize', chiedi); xs = bersaglio(); disegna(xs);
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { sez.classList.add('visibile'); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
   io.observe(sez);
-  document.addEventListener('visibilitychange', ciclo);
 })();
 </script>
 <script>
