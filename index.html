@@ -113,6 +113,10 @@
     #copertina { box-sizing: border-box; display: grid; place-items: center; padding: 84px 24px 0; }
     #copertina img { width: min(960px, 100%, calc((90vh - 132px) * 16 / 9)); width: min(960px, 100%, calc((90svh - 132px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
   }
+  @media (max-width: 800px) {   /* sul telefono la foto è più piccola del 20%, centrata sotto la barra */
+    #copertina { box-sizing: border-box; display: grid; place-items: center; padding-top: 84px; }
+    #copertina img { width: 80%; height: 72vh; height: 72svh; }
+  }
   #copertina ~ section { position: relative; z-index: 1; }
   #interni { box-shadow: 0 -28px 60px rgba(0,0,0,.75); }
   /* parlano di noi */
