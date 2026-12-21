@@ -325,14 +325,40 @@ function disegna() {
   if (verticale) {
     // telefono: si parte con la bottiglia intera al centro, poi ci si avvicina fino a riempire di più lo schermo
     const rap = im.naturalWidth / im.naturalHeight;
-    w = W * Math.min(1.4 + .8 * t, H * .9 * rap / W); h = w / rap;
+    w = W * Math.min(1.45 + 1.05 * t, H * .9 * rap / W); h = w / rap;
     x = Math.min(0, Math.max(W - w, W * .5 - (.622 - .062 * t) * w));
-    y = (H * .5 - h * .52) * (1 - t) + (H - h) * t;
+    y = (H * .5 - h * .52) * (1 - t) + H * .09 * t;   // alla fine sta appena sotto il logo
   } else {
     const s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
     w = im.naturalWidth * s; h = im.naturalHeight * s;
     x = (W - w) * .5; y = H - h - h * .15 * (1 - t);
   }
+  if (verticale) {
+    // fuori dal video si usano gli stessi colori del suo sfondo, così non restano fasce nere
+    const k = tra(q, .33, .45), sotto = y + h;
+    ctx.fillStyle = "#1a1912"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#25241e"; ctx.fillRect(0, sotto - 1, W, H - sotto + 1);
+    const uno = img => {
+      ctx.drawImage(img, x, y, w, h);
+      if (sotto >= H) return;
+      // il getto continua inclinato fino in fondo allo schermo
+      ctx.save(); ctx.transform(1, 0, -.25, 1, .25 * sotto, 0);
+      ctx.drawImage(img, 0, img.naturalHeight - 3, img.naturalWidth, 2, x, sotto - 1, w, H - sotto + 1);
+      ctx.restore();
+    };
+    uno(im);
+    if (misto) { ctx.globalAlpha = f; uno(dopo); ctx.globalAlpha = 1; }
+    const sfuma = (da, a, c0, c1) => { const g = ctx.createLinearGradient(0, da, 0, a); g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(0, da, W, a - da); };
+    if (y > 0) sfuma(y - 1, y + h * .16, "#1a1912", "#1a191200");
+    if (sotto < H) {
+      sfuma(sotto, H, "#1a191200", "#1a1912b0");
+      // quando arriva il vino, sotto il video continua il vino
+      ctx.globalAlpha = k;
+      sfuma(sotto - h * .07, sotto, "#14000000", "#140000");
+      sfuma(sotto - 1, H, "#140000", "#4a0a16");
+      ctx.globalAlpha = 1;
+    }
+  } else {
   const stendi = img => {
     ctx.drawImage(img, x, y, w, h);
     // sotto il frame: prolunga l'ultima riga, così il getto continua
@@ -346,10 +372,11 @@ function disegna() {
     ctx.fillStyle = b; ctx.fillRect(0, y + h - h * .1, W, H);
   }
   if (y > 0) {
-    const sf = h * (verticale ? .16 : .3);  // sfumatura in cima, più corta sul telefono
+    const sf = h * .3;
     const g = ctx.createLinearGradient(0, y, 0, y + sf);
     g.addColorStop(0, "#12110d"); g.addColorStop(1, "#12110d00");
     ctx.fillStyle = g; ctx.fillRect(0, y - 1, W, sf + 1);
+  }
   }
   lampada.style.opacity = 1 - tra(p, .42, .72);
   riempi.style.opacity = tra(p, .78, .94);
