@@ -123,16 +123,19 @@
   .pdn-stelle { display: inline-flex; gap: 2px; color: var(--oro); } .pdn-stelle svg { width: 17px; height: 17px; fill: currentColor; }
   .pdn-carosello { position: relative; margin-top: clamp(28px, 4vw, 48px); }
   .pdn-pista { list-style: none; padding: 0; margin: 0; position: relative; }
-  .pdn-scheda { position: absolute; top: 0; left: 50%; width: var(--w, 520px); margin-left: calc(var(--w, 520px) / -2); background: #2a2625; border-radius: 20px; padding: clamp(22px, 2.6vw, 30px); text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; opacity: 0; visibility: hidden; transform: translateX(var(--x, 0px)) scale(.9);
+  .pdn-scheda { position: absolute; top: 0; left: 50%; width: var(--w, 520px); margin-left: calc(var(--w, 520px) / -2); background: #2a2625; border-radius: 20px; padding: clamp(22px, 2.6vw, 30px); text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; opacity: 0; visibility: hidden; transform: translateX(calc(var(--x, 0px) + var(--trasc, 0px))) scale(.9);
     transition: transform .8s cubic-bezier(.22,.7,.2,1), opacity .8s ease, visibility 0s .8s; }
   .pdn-scheda.vicina, .pdn-scheda.centro { visibility: visible; transition: transform .8s cubic-bezier(.22,.7,.2,1), opacity .8s ease; }
   .pdn-scheda.vicina { opacity: .38; }
-  .pdn-scheda.centro { opacity: 1; transform: translateX(0) scale(1); background: #332e2c; }
+  .pdn-scheda.centro { opacity: 1; transform: translateX(var(--trasc, 0px)) scale(1); background: #332e2c; }
   .pdn-scheda::after { content: "\201D"; position: absolute; right: 22px; bottom: 4px; font: 400 4.6rem/1 var(--titoli); color: rgba(181,159,112,.28); pointer-events: none; }
   .pdn-scheda blockquote p { font: 400 clamp(1rem, 1.35vw, 1.12rem)/1.65 var(--corpo); color: #e9e2d0; }
   .pdn-autore { display: flex; align-items: center; gap: 12px; padding-right: 60px; }
   .pdn-iniz { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #4a0a16; color: var(--oro); display: grid; place-items: center; font: 400 1.15rem/1 var(--titoli); }
   .pdn-autore strong { display: block; font-weight: 700; color: var(--carta); } .pdn-autore span:not(.pdn-iniz) { display: block; font-size: .82rem; color: #a9a291; }
+  .pdn-pista { touch-action: pan-y pinch-zoom; }
+  .pdn-pista.trascina { user-select: none; -webkit-user-select: none; }
+  .pdn-pista.trascina .pdn-scheda { transition: none; }
   .pdn-comandi { display: flex; justify-content: center; gap: 14px; margin-top: clamp(24px, 3vw, 36px); }
   .pdn-freccia { width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; background: #433f3d; color: var(--carta); display: grid; place-items: center; transition: background .25s, transform .25s; }
   .pdn-freccia svg { width: 22px; height: 22px; } .pdn-freccia:hover { background: #57524f; transform: translateY(-1px); }
@@ -316,12 +319,20 @@ function disegna() {
   const dopo = imgs[i + 1];
   const misto = f > .01 && im === imgs[i] && dopo?.complete && dopo.naturalWidth;
   const verticale = H > W;
-  const s = verticale ? W * 1.45 / im.naturalWidth : Math.max(W / im.naturalWidth, H / im.naturalHeight);
-  const w = im.naturalWidth * s, h = im.naturalHeight * s;
   // all'inizio la bottiglia sta più in alto; torna al suo posto prima che arrivi il vino
   let t = tra(q, .11, .355); t = t * t * (3 - 2 * t);
-  const alza = (verticale ? H * .2 : h * .15) * (1 - t);
-  const x = (W - w) * .5, y = H - h - alza;
+  let w, h, x, y;
+  if (verticale) {
+    // telefono: si parte con la bottiglia intera al centro, poi ci si avvicina fino a riempire di più lo schermo
+    const rap = im.naturalWidth / im.naturalHeight;
+    w = W * Math.min(1.4 + .8 * t, H * .9 * rap / W); h = w / rap;
+    x = Math.min(0, Math.max(W - w, W * .5 - (.622 - .062 * t) * w));
+    y = (H * .5 - h * .52) * (1 - t) + (H - h) * t;
+  } else {
+    const s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    w = im.naturalWidth * s; h = im.naturalHeight * s;
+    x = (W - w) * .5; y = H - h - h * .15 * (1 - t);
+  }
   const stendi = img => {
     ctx.drawImage(img, x, y, w, h);
     // sotto il frame: prolunga l'ultima riga, così il getto continua
@@ -335,9 +346,10 @@ function disegna() {
     ctx.fillStyle = b; ctx.fillRect(0, y + h - h * .1, W, H);
   }
   if (y > 0) {
-    const g = ctx.createLinearGradient(0, y, 0, y + h * .3);
+    const sf = h * (verticale ? .16 : .3);  // sfumatura in cima, più corta sul telefono
+    const g = ctx.createLinearGradient(0, y, 0, y + sf);
     g.addColorStop(0, "#12110d"); g.addColorStop(1, "#12110d00");
-    ctx.fillStyle = g; ctx.fillRect(0, y - 1, W, h * .3 + 1);
+    ctx.fillStyle = g; ctx.fillRect(0, y - 1, W, sf + 1);
   }
   lampada.style.opacity = 1 - tra(p, .42, .72);
   riempi.style.opacity = tra(p, .78, .94);
@@ -401,6 +413,14 @@ if (!fermo.matches && "IntersectionObserver" in window) {
   document.getElementById('pdn-succ').addEventListener('click', () => { vai(i + 1); parti(); });
   const pan = box.parentElement; pan.addEventListener('focusin', () => { focus = true; parti(); }); pan.addEventListener('focusout', () => { focus = false; parti(); });
   document.addEventListener('visibilitychange', parti);
+  let x0 = null, y0 = 0, dx = 0, attivo = false;
+  const molla = () => { pista.classList.remove('trascina'); pista.style.removeProperty('--trasc'); x0 = null; attivo = false; };
+  pista.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || !e.isPrimary) return; x0 = e.clientX; y0 = e.clientY; dx = 0; clearInterval(t); });
+  pista.addEventListener('pointermove', e => { if (x0 === null || !e.isPrimary) return; dx = e.clientX - x0;
+    if (!attivo && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { attivo = true; pista.classList.add('trascina'); }
+    if (attivo) pista.style.setProperty('--trasc', dx + 'px'); });
+  pista.addEventListener('pointerup', e => { if (x0 === null || !e.isPrimary) return; const passa = attivo && Math.abs(dx) > 45; molla(); if (passa) vai(i + (dx < 0 ? 1 : -1)); parti(); });
+  pista.addEventListener('pointercancel', () => { if (x0 === null) return; molla(); parti(); });
   const rifai = () => { passo = misura(); disegna(); }; addEventListener('resize', rifai);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rifai);
   rifai(); parti();
