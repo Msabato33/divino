@@ -21,6 +21,7 @@
   body { background: var(--fondo); }
   /* 390vh di scroll: 336 per la versata, 54 perché il vino copra lo schermo; poi la pagina scende */
   #versata { height: 490vh; position: relative; }
+  @media (max-width: 800px) { #versata { height: 320vh; } }   /* sul telefono il video dura meno */
   #scena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   #tela { display: block; width: 100%; height: 100%; }
   #riempi { position: absolute; inset: 0; background: var(--vino); opacity: 0; }
@@ -104,6 +105,16 @@
   .int-js .int-foto.dentro { opacity: 1; transform: none; transition: opacity 1.4s cubic-bezier(.22,.7,.2,1), transform 1.6s cubic-bezier(.22,.7,.2,1); }
   @media (max-width: 800px) { .int-foto { width: 94vw; } }
   @media (prefers-reduced-motion: reduce) { .int-js .int-foto { opacity: 1 !important; transform: none !important; transition: none !important; } }
+  /* la foto resta ferma e la pagina le sale sopra; finisce un po' prima del bordo, così si vede cosa viene dopo */
+  #copertina { position: sticky; top: 0; z-index: 0; height: 90vh; height: 90svh; overflow: hidden; background: var(--nero); }
+  #copertina img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  /* su computer la foto sta intera sotto la barra e non viene ingrandita oltre la sua risoluzione */
+  @media (min-width: 801px) {
+    #copertina { box-sizing: border-box; display: grid; place-items: center; padding: 84px 24px 0; }
+    #copertina img { width: min(960px, 100%, calc((90vh - 132px) * 16 / 9)); width: min(960px, 100%, calc((90svh - 132px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+  }
+  #copertina ~ section { position: relative; z-index: 1; }
+  #interni { box-shadow: 0 -28px 60px rgba(0,0,0,.75); }
   /* parlano di noi */
   .stelle { display: inline-flex; gap: 4px; color: var(--oro-testo); }
   .stelle svg { width: 20px; height: 20px; fill: currentColor; }
@@ -160,8 +171,11 @@
   </div>
 </section>
 
-<section id="interni" aria-label="L'enoteca">
-  <figure class="int-foto"><img src="img/interno-scaffale.webp" alt="Scaffale di bottiglie con una botte e un grappolo d'uva all'interno dell'enoteca" width="1920" height="1080" loading="lazy"></figure>
+<div class="sopra">
+<section id="copertina" aria-label="L'enoteca">
+  <img src="img/interno-scaffale.webp" alt="Scaffale di bottiglie con una botte e un grappolo d'uva all'interno dell'enoteca" width="1920" height="1080">
+</section>
+<section id="interni" aria-label="Il negozio">
   <figure class="int-foto int-destra"><img src="img/interno-negozio.webp" alt="L'interno dell'enoteca, con la botte, le pareti rosse e gli scaffali di bottiglie" width="1920" height="1080" loading="lazy"></figure>
 </section>
 <section id="prodotti" style="background:#fff">
@@ -173,6 +187,7 @@
     <article><img class="" src="https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?w=600&q=70&auto=format" alt="Filari di vigne al tramonto" loading="lazy"><h3><a href="chi-siamo.html" style="color:inherit">Chi siamo</a></h3><p>L’enoteca e chi c’è dietro al banco</p></article>
   </div>
 </section>
+</div>
 <section id="spedizioni" aria-labelledby="sped-titolo">
   <div class="sped-luce" aria-hidden="true"></div>
   <div class="sped-lungo"><div class="sped-pin">
